@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Út Beo SAMP 🎮 - Bio</title>
+    <style>
+        /* Import font chữ hiện đại từ Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Orbitron:wght@700;900&display=swap');
+        
+        /* --- [THÊM MỚI] Biến màu sắc Cyberpunk --- */
+        :root {
+            --cyan: #00f3ff;
+            --magenta: #ff00ff;
+            --dark-bg: #0a0a0f;
+        }
+
+        /* --- [THÊM MỚI] Ẩn con trỏ chuột mặc định để dùng Custom Cursor --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none !important; 
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #ffffff;
+            background: linear-gradient(rgba(10, 10, 15, 0.85), rgba(10, 10, 15, 0.85)),
+                        url('https://cdn.discordapp.com/attachments/1481540947597721745/1486972366436302960/Picsart_26-03-26_14-58-27-489.jpg?ex=69c7726e&is=69c620ee&hm=e3dd8d4c837a5ba063c5bad74441b068dbb9f1c85ee1b3cfba6b449e5ee08169&') no-repeat center center/cover fixed;
+            background-color: var(--dark-bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 20px 0;
+            position: relative;
+        }
+
+        /* --- [THÊM MỚI] Hiệu ứng lưới Cyberpunk chuyển động dưới Background --- */
+        body::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; width: 100%; height: 40vh;
+            background: 
+                linear-gradient(transparent 0%, rgba(0, 243, 255, 0.1) 50%, var(--dark-bg) 100%),
+                repeating-linear-gradient(0deg, transparent, transparent 19px, rgba(0, 243, 255, 0.2) 20px),
+                repeating-linear-gradient(90deg, transparent, transparent 19px, rgba(255, 0, 255, 0.2) 20px);
+            transform: perspective(500px) rotateX(60deg);
+            transform-origin: bottom;
+            z-index: -1;
+            animation: gridMove 10s linear infinite;
+        }
+
+        @keyframes gridMove {
+            from { background-position: 0 0; }
+            to { background-position: 0 40px; }
+        }
+
+        #particles-container {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* --- [CẢI TIẾN] Khung Bio chính - Thêm hiệu ứng viền LED chạy --- */
+        .bio-container {
+            position: relative;
+            background: rgba(10, 10, 15, 0.7);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 40px 25px;
+            width: 90%;
+            max-width: 420px;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.15), inset 0 0 20px rgba(255, 0, 255, 0.1);
+            /* Transform style để hỗ trợ tilt 3D bằng JS */
+            transform-style: preserve-3d; 
+            z-index: 1;
+        }
+
+        /* Viền Neon Gradient động */
+        .bio-container::before {
+            content: "";
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(45deg, var(--cyan), var(--magenta), var(--cyan), var(--magenta));
+            background-size: 400%;
+            border-radius: 22px;
+            z-index: -1;
+            animation: animateBorder 8s linear infinite;
+            opacity: 0.5;
+            transition: opacity 0.3s;
+        }
+        .bio-container:hover::before { opacity: 1; }
+
+        @keyframes animateBorder {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- [CẢI TIẾN] Avatar & Vòng sáng Cyberpunk --- */
+        .avatar-wrapper {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 25px auto;
+            transform-style: preserve-3d;
+            transform: translateZ(30px); /* Nổi lên trong không gian 3D */
+        }
+
+        /* Vòng ring xoay bên ngoài */
+        .avatar-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -10px; left: -10px; right: -10px; bottom: -10px;
+            border: 2px dashed var(--magenta);
+            border-radius: 50%;
+            animation: spinRing 10s linear infinite;
+            box-shadow: 0 0 15px var(--magenta);
+        }
+        
+        .avatar-wrapper::after {
+            content: '';
+            position: absolute;
+            top: -5px; left: -5px; right: -5px; bottom: -5px;
+            border: 2px solid var(--cyan);
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spinRingReverse 5s linear infinite;
+        }
+
+        @keyframes spinRing { 100% { transform: rotate(360deg); } }
+        @keyframes spinRingReverse { 100% { transform: rotate(-360deg); } }
+
+        .profile-pic {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--cyan);
+            box-shadow: 0 0 20px var(--cyan);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s;
+            position: relative;
+            z-index: 2;
+        }
+
+        .avatar-wrapper:hover .profile-pic {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 0 30px var(--cyan), 0 0 50px var(--magenta);
+        }
+
+        /* Tooltip khi hover avatar */
+        .music-tooltip {
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 10px;
+            color: var(--cyan);
+            background: rgba(0,0,0,0.8);
+            padding: 2px 8px;
+            border-radius: 10px;
+            border: 1px solid var(--cyan);
+            opacity: 0;
+            transition: 0.3s;
+            white-space: nowrap;
+            letter-spacing: 1px;
+        }
+        .avatar-wrapper:hover .music-tooltip { opacity: 1; }
+
+        /* --- [CẢI TIẾN] Tên Kênh - Hiệu ứng Glitch --- */
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 26px;
+            font-weight: 900;
+            color: #ffffff;
+            text-shadow: 0 0 10px var(--cyan), 2px 2px 0px rgba(255,0,255,0.7), -2px -2px 0px rgba(0,243,255,0.7);
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+            transform: translateZ(20px);
+            animation: textGlitch 4s infinite;
+        }
+
+        @keyframes textGlitch {
+            0%, 96%, 98%, 100% { text-shadow: 0 0 10px var(--cyan), 2px 2px 0px rgba(255,0,255,0.7), -2px -2px 0px rgba(0,243,255,0.7); }
+            97% { text-shadow: -2px 0 var(--magenta), 2px 0 var(--cyan); transform: translateZ(20px) skew(-5deg); }
+            99% { text-shadow: 2px 0 var(--magenta), -2px 0 var(--cyan); transform: translateZ(20px) skew(5deg); }
+        }
+
+        /* --- [CẢI TIẾN] Nút Bấm Chung --- */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 18px;
+            background: rgba(15, 15, 25, 0.8);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 8px; /* Vuông vức hơn chuẩn game */
+            font-weight: 600;
+            border: 1px solid var(--cyan);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            transform: translateZ(15px);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 14px;
+        }
+
+        /* Quét sáng chéo */
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -150%;
+            width: 100%; height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transform: skewX(-25deg);
+            transition: all 0.5s ease;
+            z-index: -1;
+        }
+
+        .btn:hover::before { left: 150%; }
+        
+        .btn:active {
+            transform: translateZ(10px) scale(0.95) !important;
+        }
+
+        .discord-btn { 
+            border-color: #5865F2; 
+            box-shadow: 0 0 15px rgba(88, 101, 242, 0.4); 
+        }
+        .discord-btn:hover { background: rgba(88, 101, 242, 0.2); box-shadow: 0 0 25px #5865F2, inset 0 0 10px #5865F2; transform: translateY(-3px) translateZ(15px); }
+
+        .youtube-btn { 
+            border-color: #FF0000; 
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.4); 
+        }
+        .youtube-btn:hover { background: rgba(255, 0, 0, 0.2); box-shadow: 0 0 25px #FF0000, inset 0 0 10px #FF0000; transform: translateY(-3px) translateZ(15px); }
+
+        /* --- [CẢI TIẾN] Text Bio --- */
+        .bio-text {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #e0e0e0;
+            margin: 25px 0;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 8px;
+            border-left: 4px solid var(--cyan);
+            border-right: 4px solid var(--magenta);
+            text-align: justify;
+            transform: translateZ(10px);
+            position: relative;
+        }
+        
+        /* Hiển thị text dần dần (Typing effect setup) */
+        .bio-text span {
+            opacity: 0;
+            animation: fadeInChar 0.1s forwards;
+        }
+        @keyframes fadeInChar { to { opacity: 1; text-shadow: 0 0 5px var(--cyan); } }
+
+        /* --- [CẢI TIẾN] Thông Tin SAMP --- */
+        .samp-info {
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+
+        .samp-info h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 18px;
+            color: var(--magenta);
+            text-shadow: 0 0 10px var(--magenta);
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transform: translateZ(10px);
+        }
+
+        .ip-box {
+            background: rgba(255, 0, 255, 0.05);
+            border: 1px solid var(--magenta);
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Orbitron', monospace;
+            font-size: 15px;
+            color: #ffffff;
+            margin-bottom: 20px;
+            box-shadow: inset 0 0 15px rgba(255, 0, 255, 0.2);
+            text-shadow: 0 0 5px #fff;
+            transform: translateZ(10px);
+            transition: 0.3s;
+        }
+        .ip-box:hover {
+            background: rgba(255, 0, 255, 0.2);
+            box-shadow: inset 0 0 20px var(--magenta), 0 0 20px var(--magenta);
+        }
+
+        .video-links { display: flex; gap: 15px; transform: translateZ(10px); }
+        .video-links .btn {
+            margin-bottom: 0;
+            font-size: 12px;
+            border-color: var(--magenta);
+            box-shadow: 0 0 10px rgba(255, 0, 255, 0.2);
+            padding: 12px 5px;
+        }
+        .video-links .btn:hover {
+            background: rgba(255,0,255,0.2);
+            box-shadow: 0 0 20px var(--magenta);
+            transform: translateY(-3px) translateZ(10px);
+        }
+
+        /* --- [THÊM MỚI] Custom Cursor --- */
+        .custom-cursor {
+            position: fixed;
+            top: 0; left: 0;
+            width: 20px; height: 20px;
+            border: 2px solid var(--cyan);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9999;
+            transition: width 0.2s, height 0.2s, background 0.2s;
+            mix-blend-mode: difference;
+        }
+        .custom-cursor-dot {
+            position: fixed;
+            top: 0; left: 0;
+            width: 6px; height: 6px;
+            background: var(--magenta);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 10000;
+            box-shadow: 0 0 10px var(--magenta);
+        }
+        
+        /* Hiệu ứng chuột khi hover vào nút/ảnh */
+        body.hovering .custom-cursor {
+            width: 40px; height: 40px;
+            background: rgba(0, 243, 255, 0.2);
+            border-color: var(--magenta);
+        }
+
+        /* Responsive Mobile Tối Ưu */
+        @media (max-width: 480px) {
+            * { cursor: auto !important; } /* Tắt custom cursor trên mobile */
+            .custom-cursor, .custom-cursor-dot { display: none; }
+            .bio-container { transform: none !important; margin-top: 20px; padding: 30px 15px; }
+            h1 { font-size: 22px; }
+            .bio-text { font-size: 13px; }
+            .ip-box { font-size: 13px; }
+        }
+    </style>
+</head>
+<body>
+    
+    <audio id="bgMusic" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/10/25/audio_10fc8b584a.mp3?filename=cyberpunk-city-123019.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="clickSound">
+        <source src="https://actions.google.com/sounds/v1/science_fiction/cybernetic_beep_short.ogg" type="audio/ogg">
+    </audio>
+
+    <div class="custom-cursor"></div>
+    <div class="custom-cursor-dot"></div>
+
+    <div id="particles-container"></div>
+    
+    <div class="bio-container" id="cardContainer">
+        
+        <div class="avatar-wrapper" id="avatarBtn">
+            <img src="https://cdn.discordapp.com/attachments/1481540947597721745/1486972409620725771/Picsart_26-03-23_15-56-28-877.jpg?ex=69c77279&is=69c620f9&hm=c96a3f36225742fe28381739a2f184e037b97d8889d9d21c42f01cbea96dee10&" alt="Logo Út Beo" class="profile-pic" id="logoImg">
+            <div class="music-tooltip" id="musicStatus">CLICK ĐỂ BẬT NHẠC 🎵</div>
+        </div>
+
+        <h1>Út Beo SAMP 🎮</h1>
+        
+        <a href="https://discord.gg/MybRCQpmg" target="_blank" class="btn discord-btn interactive-btn">{Server: HieuQuach}</a>
+        <a href="https://www.youtube.com/@utbeosamp" target="_blank" class="btn youtube-btn interactive-btn">{YouTube Út Beo}</a>
+        
+        <div class="bio-text" id="bioTextElement">
+            Chào các bạn, mình là Út Beo, một thành viên của anh em Hiếu Quách. Mong các bạn ủng hộ kênh của mình và kênh của những anh em trong nhóm quay video và anh Hiếu. Cảm ơn mọi người! ❤️💝
+        </div>
+        
+        <div class="samp-info">
+            <h2>{Thông tin Samp}</h2>
+            <div class="ip-box interactive-btn">Máy chủ: 51.254.139.153:7777</div>
+            
+            <div class="video-links">
+                <a href="https://youtu.be/A0WS55U0f8A?si=Cjr54ohpjIBXUZaM" target="_blank" class="btn interactive-btn">Video PC</a>
+                <a href="https://youtu.be/-YXZ2d0nvqQ?si=mQ1zgRL-PZI8Vzg7" target="_blank" class="btn interactive-btn">Video MOBILE</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* --- 1. [GIỮ LOGIC CŨ + CẢI TIẾN MƯỢT HƠN] Hạt ánh sáng (Particles) --- */
+        const particlesContainer = document.getElementById('particles-container');
+        const particleCount = 40;
+
+        for (let i = 0; i < particleCount; i++) {
+            let particle = document.createElement('div');
+            particle.style.position = 'absolute';
+            
+            let size = Math.random() * 4 + 2;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            
+            particle.style.background = Math.random() > 0.5 ? '#00f3ff' : '#ff00ff';
+            particle.style.borderRadius = '50%';
+            particle.style.boxShadow = `0 0 10px ${particle.style.background}, 0 0 20px ${particle.style.background}`;
+            
+            let startPosX = Math.random() * 100; // Dùng % thay vì px cứng để responsive tốt hơn
+            let duration = Math.random() * 8 + 6; // Chậm hơn một chút để đỡ rối mắt
+            let delay = Math.random() * 5;
+
+            particle.style.left = startPosX + 'vw';
+            particle.style.bottom = '-10px'; // Bắt đầu từ dưới đáy thay vì tính innerHeight
+            particle.style.opacity = Math.random() * 0.8 + 0.2;
+
+            particle.style.animation = `flyUp ${duration}s linear ${delay}s infinite`;
+            
+            particlesContainer.appendChild(particle);
+        }
+
+        const styleSheet = document.createElement("style");
+        styleSheet.innerText = `
+            @keyframes flyUp {
+                0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+                10% { opacity: 1; }
+                100% { transform: translateY(-120vh) translateX(${Math.random() * 100 - 50}px) scale(0); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(styleSheet);
+
+        /* --- 2. [THÊM MỚI] Hiệu ứng Tilt 3D cho Card theo chuột --- */
+        const card = document.getElementById('cardContainer');
+        const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+
+        if (!isMobile) {
+            document.addEventListener('mousemove', (e) => {
+                const xAxis = (window.innerWidth / 2 - e.pageX) / 25;
+                const yAxis = (window.innerHeight / 2 - e.pageY) / 25;
+                // Tạo hiệu ứng lơ lửng và nghiêng nhẹ
+                card.style.transform = `perspective(1000px) rotateY(${xAxis}deg) rotateX(${yAxis}deg) translateY(-5px)`;
+            });
+
+            // Khi chuột rời khỏi màn hình thì reset
+            document.addEventListener('mouseleave', () => {
+                card.style.transform = `perspective(1000px) rotateY(0deg) rotateX(0deg) translateY(0)`;
+                card.style.transition = 'transform 0.5s ease';
+            });
+            document.addEventListener('mouseenter', () => {
+                card.style.transition = 'none'; // Bỏ transition để theo chuột mượt
+            });
+        }
+
+        /* --- 3. [THÊM MỚI] Custom Cursor Effect --- */
+        const cursor = document.querySelector('.custom-cursor');
+        const cursorDot = document.querySelector('.custom-cursor-dot');
+        const interactiveElements = document.querySelectorAll('.interactive-btn, .avatar-wrapper');
+
+        if (!isMobile) {
+            window.addEventListener('mousemove', (e) => {
+                // Dot đi theo ngay lập tức
+                cursorDot.style.left = `${e.clientX}px`;
+                cursorDot.style.top = `${e.clientY}px`;
+                
+                // Vòng tròn đi theo có độ trễ tạo cảm giác mượt (Trail)
+                setTimeout(() => {
+                    cursor.style.left = `${e.clientX}px`;
+                    cursor.style.top = `${e.clientY}px`;
+                }, 50);
+            });
+
+            // Hover state
+            interactiveElements.forEach(el => {
+                el.addEventListener('mouseover', () => document.body.classList.add('hovering'));
+                el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
+            });
+        }
+
+        /* --- 4. [THÊM MỚI] Hiệu ứng gõ chữ (Typing Effect) cho Bio --- */
+        const bioTextEl = document.getElementById('bioTextElement');
+        const originalText = bioTextEl.innerHTML.trim();
+        bioTextEl.innerHTML = ''; // Xoá text gốc để gõ lại
+
+        // Tách chữ và bọc thẻ span để tạo animation
+        let charIndex = 0;
+        const textArray = originalText.split('');
+        
+        function typeWriter() {
+            if (charIndex < textArray.length) {
+                const span = document.createElement('span');
+                span.innerHTML = textArray[charIndex] ===
